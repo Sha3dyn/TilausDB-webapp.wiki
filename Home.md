@@ -27,6 +27,31 @@ Tavallisen käyttäjätilin kirjautumistiedot:
 * Käyttäjätunnus: Teppo
 * Salasana: Testaaja
 
+### Hallintatyökalujen käyttö
+
+Hallintatyökalun valinta ohjaa kyseisen toiminnon etusivulle, johon listataan kyseisen taulun kaikki tiedot. Uusien tietojen lisääminen tapahtuu "Luo uusi" -painikkeesta, joka ohjaa luontilomakkeeseen. Olemassa olevien tietojen muokkaaminen tapahtuu vastaavasti "Muokkaa"-painikkeesta ja poistaminen "Poista"-painikkeesta.
+
+### Uloskirjautuminen
+
+Käyttäjän uloskirjautuminen onnistuu navigointipalkin oikeassa reunassa olevasta kirjautuneen käyttäjän nimestä painamalla ja valitsemalla alasvetovalikosta toiminnon "Kirjaudu ulos", jolloin sovellus ohjaa takaisin etusivulle.
+
+
+### Ohjelman rakenne
+Layout, css, alkuasetukset
+
+### Tietokannan rakenne
+Taulut, asetukset, suhteet
+
+### Controllerit
+HomeController, AsiakkaatController, TuotteetController, TilauksetController, TilausrivitController, Postitoimipaikat Controller, KayttajatController ja niiden sisältö
+
+### Mallit
+Asiakkaat, Henkilot, Kayttajat, Postitoimipaikat, Tilaukset, TilausDBModel ja diagrammi, Tilausrivit ja Tuotteet (Tärkeimmät sisällöt esim. required fields, error messages)
+
+### Näkymät
+Kaikkien sisällöt ja tärkeimmät toiminnot (autentikaatio/autorisaatio)
+
+
 ### Yhdistäminen tietokantaan
 
 Tietokantaan yhdistäminen toteutetaan Web.config tiedoston kautta kohdassa
