@@ -21,6 +21,15 @@ Tavallisen käyttäjätilin kirjautumistiedot:
 * Käyttäjätunnus: Teppo
 * Salasana: Testaaja
 
+### Yhdistäminen tietokantaan
+
+Tietokantaan yhdistäminen toteutetaan Web.config tiedoston kautta kohdassa
+`<connectionStrings>
+    <add name="TilausDBEntities" connectionString="metadata=res://*/Models.TilausDBModel.csdl|res://*/Models.TilausDBModel.ssdl|res://*/Models.TilausDBModel.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=_sqlserver_;initial catalog=TilausDB;persist security info=True;user id=_userid_;password=_password_;MultipleActiveResultSets=True;App=EntityFramework&quot;" providerName="System.Data.EntityClient" />
+  </connectionStrings>`
+
+Muutettavat kohdat näkyvät koodissa kursivoituina.
+
 ### Teknologiat
 
 Tehtävässä käytetyt teknologiat jne.:
