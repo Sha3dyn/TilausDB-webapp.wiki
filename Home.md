@@ -9,6 +9,8 @@ Projekti sisältää seuraavat perusosat ja toiminnallisuudet:
 * Tietokannan hallintasivut kaikille tauluille (paitsi Henkilot-taulu), vaatii kirjautumisen
 * Admin-oikeuksilla mahdollisuus hallita sovelluksen käyttäjätilejä
 
+### Kirjautuminen
+
 Kirjautumiseen on olemassa oletuksena kaksi tunnusta, admin-tunnus sekä tavallinen käyttäjätunnus. 
 
 Admin-tilin kirjautumistiedot:
@@ -18,6 +20,8 @@ Admin-tilin kirjautumistiedot:
 Tavallisen käyttäjätilin kirjautumistiedot:
 * Käyttäjätunnus: Teppo
 * Salasana: Testaaja
+
+### Teknologiat
 
 Tehtävässä käytetyt teknologiat jne.:
 * ASP.NET MVC
