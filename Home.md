@@ -73,3 +73,15 @@ Tehtävässä käytetyt teknologiat jne.:
 * EntityFramework 6.2.0
 * Microsoft Azure
 * Microsoft SQL
+
+### Testaaminen
+
+Suoritetut testit
+
+### TODOS & BUGS
+
+Toiminnallisia virheitä ja puutteita:
+* Asiakasta poistettaessa täytyy ensin poistaa asiakkaaseen liitoksissa olevat muissa tauluissa olevat rivit
+* Tilauksia luodessa ja muokattaessa syötteen validointi päivämäärätiedoille ja virheenkäsittely puuttuu. Väärässä muodossa annettu päivämäärä tuottaa virheen.
+* Käyttäjätilit taulusta on mahdollista poistaa myös kaikki admin tilit, jolloin uutta ei voi luoda sovelluksen kautta suoraan
+* Eri käyttäjätileille ei ole erikseen määritelty rooleja. Käyttäjän autorisointi on kovakoodattu siten, että ainoastaan käyttäjätunnuksella "admin" saadaan tietyt toiminnot käyttöön. Tämän vuoksi ei ole mahdollista luoda toista admin-tasoista käyttäjätunnusta ilman, että muokkaa myös tarvittavien toimintojen autorisaatiotarkistusta. Tämä on syytä muuttaa.
