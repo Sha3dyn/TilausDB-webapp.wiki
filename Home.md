@@ -9,6 +9,8 @@ Projekti sisältää seuraavat perusosat ja toiminnallisuudet:
 * Tietokannan hallintasivut kaikille tauluille (paitsi Henkilot-taulu), vaatii kirjautumisen
 * Admin-oikeuksilla mahdollisuus hallita sovelluksen käyttäjätilejä
 
+Websovellus on julkaistu azureen osoitteeseen [https://webapptilausdb20200607182528.azurewebsites.net/](https://webapptilausdb20200607182528.azurewebsites.net/)
+
 ### Kirjautuminen
 
 Kirjautumiseen on olemassa oletuksena kaksi tunnusta, admin-tunnus sekä tavallinen käyttäjätunnus. 
