@@ -46,7 +46,13 @@ App_Start kansion BundleConfig.cs tiedostossa voi määritellä projektissa käy
 
 Projektin juurikansiossa sijaitsevassa Web.config tiedostossa määritellään projektin riippuvuudet ja lisäksi yhteydet tietokantaan kohdassa <connectionStrings> (Katso kohta "yhdistäminen tietokantaan").
 
-Views-kansiossa sijaitsevassa _ViewStart.cshtml -tiedostossa määritellään sovelluksen käynnistyksen yhteydessä avattava näkymä. Oletuksena aloitukseen on määritelty Views/Shared kansiossa sijaitseva _Layout.cshtml tiedosto. _Layout.cshtml -tiedosto sisältää sovelluksen toistuvat päämuotoilut kuten esim. navigointipalkki ja footer. 
+Views-kansiossa sijaitsevassa _ViewStart.cshtml -tiedostossa määritellään sovelluksen käynnistyksen yhteydessä avattava näkymä. Oletuksena aloitukseen on määritelty Views/Shared kansiossa sijaitseva _Layout.cshtml tiedosto. _Layout.cshtml -tiedosto sisältää sovelluksen toistuvat päämuotoilut kuten esim. navigointipalkki ja footer. Navigointipalkkissa olevaan tietokannan hallintatyökalut listaavaan alasvetovalikkoon on lisätty tarkistus, jossa varmistetaan, onko sisään kirjautunut käyttäjä admin-tunnuksella. Jos on, alasvetovalikkoon lisätään vielä linkki käyttäjätilien hallintaan. Tarkistus on kovakoodattu seuraavasti:
+
+`@if (Session["Kayttajatunnus"] != null && Session["Kayttajatunnus"].ToString() == "admin")
+                        {
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="/Kayttajat/Index">Käyttäjätilit</a>
+                        }` 
 
 ### Tietokannan rakenne
 
@@ -111,48 +117,66 @@ Uloskirjautuminen on toteutettu logout() metodilla.
 
 KayttajatController on vastuussa käyttäjätilien hallintanäkymästä. KäyttäjätControllerin kutsuminen ohjaa KayttajatControllerin etusivulle, jossa on listattuna tietokannassa olevat käyttäjätilien tiedot sekä painikkeet uusien käyttäjätilien luomiseksi, olemassa olevien muokkaamiseksi ja poistamiseksi. KayttajatControllerin kaikkiin toimintoihin on lisätty kovakoodattu tarkistus, että kirjautunut käyttäjä on admin. Mikäli sovellukseen on kirjautunut jokin muu, kuin admin-tunnus, ohjaa Controller takaisin kirjautumissivulle, jotta käyttäjätilien hallintaan ei pääse käsiksi kirjoittamalla manuaalisesti osoittepalkkiin käyttäjätilien hallintasivun.
 
-Esimerkkikkoodi KayttajatControllerin käyttäjätilien muokkaustoimintometodista:
+Esimerkkikkoodi KayttajatControllerin käyttäjätilien muokkaukseen käytettävästä Edit() metodista:
 
-`[HttpGet]`
-        `public ActionResult Edit(int? id)`
-        `{`
-            `if (Session["Kayttajatunnus"] == null || Session["Kayttajatunnus"].ToString() != "admin") return RedirectToAction("login", "home");`
+`[HttpGet]
+        public ActionResult Edit(int? id)
+        {
+            if (Session["Kayttajatunnus"] == null || Session["Kayttajatunnus"].ToString() != "admin") return RedirectToAction("login", "home");
 
-            `if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);`
+            if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
 
-            `Kayttajat kayttajat = db.Kayttajat.Find(id);`
+            Kayttajat kayttajat = db.Kayttajat.Find(id);
 
-            `if (kayttajat == null) return HttpNotFound();`
+            if (kayttajat == null) return HttpNotFound();
 
-            `return View(kayttajat);`
-        `}`
+            return View(kayttajat);
+        }
 
-        `[HttpPost]`
-        `[ValidateAntiForgeryToken]`
-        `public ActionResult Edit([Bind(Include = "KayttajaId, Kayttajatunnus, Salasana")] Kayttajat kayttajat)`
-        `{`
-            `if (Session["Kayttajatunnus"] == null || Session["Kayttajatunnus"].ToString() != "admin") return RedirectToAction("login", "home");`
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit([Bind(Include = "KayttajaId, Kayttajatunnus, Salasana")] Kayttajat kayttajat)
+        {
+            if (Session["Kayttajatunnus"] == null || Session["Kayttajatunnus"].ToString() != "admin") return RedirectToAction("login", "home");
 
-            `if (ModelState.IsValid)`
-            `{`
-                `db.Entry(kayttajat).State = EntityState.Modified;`
-                `db.SaveChanges();`
-                `return RedirectToAction("Index");`
-            `}`
+            if (ModelState.IsValid)
+            {
+                db.Entry(kayttajat).State = EntityState.Modified;
+                db.SaveChanges();
+                return RedirectToAction("Index");
+            }
 
-            `return View(kayttajat);`
-        `}`
+            return View(kayttajat);
+        }`
+
+**Muut Kontrollerit**
+
+Muita kontrollereita ovat AsikkaatController, PostitoimipaikatController, TilauksetController, TilausrivitController ja TuotteetController, joista jokainen on vastuussa vastuualueensa taulujen näkymistä ja CRUD-toiminnoista. Muuten kontrollerien sisältö ja toiminnot vastaavat KayttajatControllerin sisältöä lukuun ottamatta admin-käyttäjän tarkistusta.
 
 ### Mallit
-Asiakkaat, Henkilot, Kayttajat, Postitoimipaikat, Tilaukset, TilausDBModel ja diagrammi, Tilausrivit ja Tuotteet (Tärkeimmät sisällöt esim. required fields, error messages)
+
+Projektin Models-kansio sisältää kaikkien projektin tietokantataulujen mallit sekä tietokantataulujen suhteita ja sisältöjä esittävän diagrammitiedoston. Mallit sisältävät projektissa tarvittavat getterit ja setterit. Lisäksi Kayttajat.cs tiedosto sisältää tietojen muokkaukseen vaadittavien kohtien määrittelyt.
+
+Esimerkki Kayttajat.cs mallista:
+`public partial class Kayttajat
+    {
+        public int KayttajaId { get; set; }
+        [Required(ErrorMessage = "Anna käyttäjätunnus!")]
+        public string Kayttajatunnus { get; set; }
+        [DataType(DataType.Password)]
+        [Required(ErrorMessage = "Anna salasana!")]
+        public string Salasana { get; set; }
+        public string LoginErrorMessage { get; set; }
+    }`
 
 ### Näkymät
-Kaikkien sisällöt ja tärkeimmät toiminnot (autentikaatio/autorisaatio)
 
+Kaikkien kontrollerien näkymät löytyvät projektin Views kansion sisältä. Kaikkien CRUD-toimintojen näkymät (Index.cshtml, Create.cshtml, Edit.cshtml, Delete.cshtml) ovat ulkoasultaan pääosin samanlaisia pois lukien Tuotteet-taulun etusivu, jossa tiedot on esitetty taulukon sijaan tuotekortteina. HomeController sisältää näkymät Index.cshtml, Contact.cshtml, Map.cshtml, About.cshtml sekä Login.cshtml.
 
 ### Yhdistäminen tietokantaan
 
 Tietokantaan yhdistäminen toteutetaan Web.config tiedoston kautta kohdassa
+
 `<connectionStrings>
     <add name="TilausDBEntities" connectionString="metadata=res://*/Models.TilausDBModel.csdl|res://*/Models.TilausDBModel.ssdl|res://*/Models.TilausDBModel.msl;provider=System.Data.SqlClient;provider connection string=&quot;data source=sqlserver;initial catalog=TilausDB;persist security info=True;user id=userid;password=password;MultipleActiveResultSets=True;App=EntityFramework&quot;" providerName="System.Data.EntityClient" />
   </connectionStrings>`
@@ -166,7 +190,8 @@ Ottaaksesi yhteyden omaan tietokantaasi, muuta seuraavat kohdat vastaamaan tieto
 
 Tehtävässä käytetyt teknologiat jne.:
 * ASP.NET MVC
-* C#, Javascript, HTML + CSS (ASP.NET Razor v3.2.7)
+* C#, Javascript, HTML + CSS 
+* ASP.NET Razor v3.2.7
 * Bootstrap v4.5.0
 * EntityFramework 6.2.0
 * Microsoft Azure
