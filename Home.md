@@ -41,6 +41,9 @@ Käyttäjän uloskirjautuminen onnistuu navigointipalkin oikeassa reunassa oleva
 
 
 ### Ohjelman rakenne
+
+App_Start kansion BundleConfig.cs tiedostossa voi määritellä projektissa käytettävät tyyli-, script yms. tiedostot. Projektin Bootstrap teemana on käytetty [Bootswatchin Materia teemaa.](https://bootswatch.com/materia/). BundleConfigissa määritelty Site.css yliajaa tässä projektissa käytössä olevan bootstrapMateria.css tiedoston tyylit, joten Site.css määrityksiä muuttamalla voidaan projektiin tuoda teeman lisäksi omia tyylejä.
+
 Layout, css, alkuasetukset
 
 ### Tietokannan rakenne
