@@ -11,6 +11,10 @@ Projekti sisältää seuraavat perusosat ja toiminnallisuudet:
 
 Websovellus on julkaistu azureen osoitteeseen [https://webapptilausdb20200607182528.azurewebsites.net/](https://webapptilausdb20200607182528.azurewebsites.net/)
 
+### Sovelluksen käyttöönotto
+
+Lataa sovelluksen tiedostot tietokoneelle. Avaa sln-tiedosto Visual Studiossa tmv. kehitysympäristössä ja aja sovellus.
+
 ### Sovelluksen käynnistäminen
 
 Sovellus ohjaa avattaessa etusivulle. Linkkien kautta käyttäjän on kirjautumatta mahdollista tarkastella etusivua, yhteystiedot-sivua, yrityssivua sekä karttasivua, jotka eivät sisällä erityistä toiminnallisuutta. Hallintatyökaluihin pääsee käsiksi ainoastaan kirjautumalla sovellukseen. Hallintatyökalun valinta ohjaa automaattisesti kirjautumissivulle. Vaihtoehtoisesti voi kirjautua valitsemalla navigointipalkista toiminnon "Kirjaudu sisään".
