@@ -44,6 +44,10 @@ Käyttäjän uloskirjautuminen onnistuu navigointipalkin oikeassa reunassa oleva
 
 App_Start kansion BundleConfig.cs tiedostossa voi määritellä projektissa käytettävät tyyli-, script yms. tiedostot. Projektin Bootstrap teemana on käytetty [Bootswatchin Materia teemaa](https://bootswatch.com/materia/). BundleConfigissa määritelty Site.css yliajaa tässä projektissa käytössä olevan bootstrapMateria.css tiedoston tyylit, joten Site.css määrityksiä muuttamalla voidaan projektiin tuoda teemasta poikkeavia tyylejä. Css-tiedostot sijaitsevat projektin Content kansiossa. Javascript tiedostot sijaitsevat projektin Scripts-kansiossa.
 
+Projektin juurikansiossa sijaitsevassa Web.config tiedostossa määritellään projektin riippuvuudet ja lisäksi yhteydet tietokantaan kohdassa <connectionStrings> (Katso kohta "yhdistäminen tietokantaan").
+
+Views-kansiossa sijaitsevassa _ViewStart.cshtml -tiedostossa määritellään sovelluksen käynnistyksen yhteydessä avattava näkymä. Oletuksena aloitukseen on määritelty Views/Shared kansiossa sijaitseva _Layout.cshtml tiedosto. _Layout.cshtml -tiedosto sisältää sovelluksen toistuvat päämuotoilut kuten esim. navigointipalkki ja footer. 
+
 ### Tietokannan rakenne
 
 Projektissa käytetty tilausDB tietokanta on rakennettu seuraavasti:
@@ -56,8 +60,51 @@ Projektissa käytetty tilausDB tietokanta on rakennettu seuraavasti:
 
 Tietokanta sisältää myös Henkilot-taulun, joka ei kuitenkaan ole käytössä tässä projektissa.
 
-### Controllerit
-HomeController, AsiakkaatController, TuotteetController, TilauksetController, TilausrivitController, Postitoimipaikat Controller, KayttajatController ja niiden sisältö
+### Kontrollerit
+
+Kontrollerit sijaitsevat projektin Controllers-kansiossa. Projektiin on luotu erillinen kontrolleri kaikille muille tietokantatauluille paitsi Henkilot-taululle.
+
+**HomeController** 
+Toimii projektin oletuskontrollerina, joka käynnistyy sovelluksen käynnistyksen yhteydessä ja ohjaa sovelluksen etusivulle. HomeController on vastuussa Etusivun lisäksi yritys-, yhteystieto- ja karttasivunäkymän toiminnoista. Lisäksi HomeControllerissa on määritelty sisään- ja uloskirjautumisen tarkistukset.
+
+Autentikaatio / autorisointi on toteutettu metodissa Authorize
+
+`       [HttpPost]
+        public ActionResult Authorize(Kayttajat LoginModel)
+        {
+            TilausDBEntities db = new TilausDBEntities();
+
+            //Haetaan käyttäjän / Loginin tiedot annetuilla tunnustiedoilla tietokannasta LINQ-kyselyllä
+            var LoggedUser = db.Kayttajat.SingleOrDefault(x => x.Kayttajatunnus == LoginModel.Kayttajatunnus && x.Salasana     == LoginModel.Salasana);
+
+            if(LoggedUser != null)
+            {
+                ViewBag.LoginMessage = "Sisäänkirjautuminen onnistui";
+                ViewBag.LoggedStatus = "In";
+                Session["Kayttajatunnus"] = LoggedUser.Kayttajatunnus;
+
+                return RedirectToAction("Index", "Home"); // Tässä määritellään, mihin onnistunut kirjautuminen johtaa --> Home/Index
+            }
+            else
+            {
+                ViewBag.LoginMessage = "Sisäänkirjautuminen epäonnistui";
+                ViewBag.LoggedStatus = "Out";
+                LoginModel.LoginErrorMessage = "Tuntematon käyttäjätunnus tai salasana";
+
+                return View("Login", LoginModel);
+            }
+        }`
+
+Uloskirjautuminen on toteutettu logout() metodilla.
+
+`public ActionResult LogOut()
+        {
+            Session.Abandon();
+            ViewBag.LoggedStatus = "Out";
+
+            return RedirectToAction("Index", "Home"); // Uloskirjautuminen ohjaa pääsivulle
+        }
+    }`
 
 ### Mallit
 Asiakkaat, Henkilot, Kayttajat, Postitoimipaikat, Tilaukset, TilausDBModel ja diagrammi, Tilausrivit ja Tuotteet (Tärkeimmät sisällöt esim. required fields, error messages)
