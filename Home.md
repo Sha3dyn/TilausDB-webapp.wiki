@@ -42,12 +42,19 @@ Käyttäjän uloskirjautuminen onnistuu navigointipalkin oikeassa reunassa oleva
 
 ### Ohjelman rakenne
 
-App_Start kansion BundleConfig.cs tiedostossa voi määritellä projektissa käytettävät tyyli-, script yms. tiedostot. Projektin Bootstrap teemana on käytetty [Bootswatchin Materia teemaa.](https://bootswatch.com/materia/). BundleConfigissa määritelty Site.css yliajaa tässä projektissa käytössä olevan bootstrapMateria.css tiedoston tyylit, joten Site.css määrityksiä muuttamalla voidaan projektiin tuoda teeman lisäksi omia tyylejä.
-
-Layout, css, alkuasetukset
+App_Start kansion BundleConfig.cs tiedostossa voi määritellä projektissa käytettävät tyyli-, script yms. tiedostot. Projektin Bootstrap teemana on käytetty [Bootswatchin Materia teemaa](https://bootswatch.com/materia/). BundleConfigissa määritelty Site.css yliajaa tässä projektissa käytössä olevan bootstrapMateria.css tiedoston tyylit, joten Site.css määrityksiä muuttamalla voidaan projektiin tuoda teemasta poikkeavia tyylejä. Css-tiedostot sijaitsevat projektin Content kansiossa. Javascript tiedostot sijaitsevat projektin Scripts-kansiossa.
 
 ### Tietokannan rakenne
-Taulut, asetukset, suhteet
+
+Projektissa käytetty tilausDB tietokanta on rakennettu seuraavasti:
+* Asiakkaat FK_Asiakkaat_Postitoimipaikat
+* Kayttajat 
+* Postitoimipaikat
+* Tilaukset FK_Tilaukset_Asiakkaat, FK_Tilaukset_Postitoimipaikat
+* Tilausrivit FK_Tilausrivit_Tilaukset, FK_Tilausrivit_Tuotteet
+* Tuotteet
+
+Tietokanta sisältää myös Henkilot-taulun, joka ei kuitenkaan ole käytössä tässä projektissa.
 
 ### Controllerit
 HomeController, AsiakkaatController, TuotteetController, TilauksetController, TilausrivitController, Postitoimipaikat Controller, KayttajatController ja niiden sisältö
