@@ -76,12 +76,14 @@ Tehtävässä käytetyt teknologiat jne.:
 
 ### Testaaminen
 
-Suoritetut testit
+Käyttäjätilien autorisoinnin testaaminen suoritettu mm. kokeilemalla kirjautumista ja tarkistamalla, että oikeat toiminnot on saatavilla oikeille tileille (käyttäjätilien hallinta näkyy pelkästään admin-tilille) sekä tulostamalla konsoliin kulloinkin voimassa oleva autorisointi/käyttäjä. Jokaisen taulun osalta tarkistettu sovellukselle tuotujen tietojen vastaavuus tietokannan tietoihin. Tarkistettu myös jokaisen toiminnon osalta (uuden luonti, muokkaus ja poistaminen), että muutos tapahtuu todellisuudessa myös tietokannassa. Tarkastettu erilaisten syötteiden antaminen CRUD-toimintoihin liittyviin tietokenttiin. Uloskirjautumisen yhteydessä tarkastettu, että hallintatyökalut eivät ole enää saatavilla. Svoelluksen toimintaa testattu myös mobiililaitteilla.
 
 ### TODOS & BUGS
 
 Toiminnallisia virheitä ja puutteita:
 * Asiakasta poistettaessa täytyy ensin poistaa asiakkaaseen liitoksissa olevat muissa tauluissa olevat rivit
 * Tilauksia luodessa ja muokattaessa syötteen validointi päivämäärätiedoille ja virheenkäsittely puuttuu. Väärässä muodossa annettu päivämäärä tuottaa virheen.
-* Käyttäjätilit taulusta on mahdollista poistaa myös kaikki admin tilit, jolloin uutta ei voi luoda sovelluksen kautta suoraan
-* Eri käyttäjätileille ei ole erikseen määritelty rooleja. Käyttäjän autorisointi on kovakoodattu siten, että ainoastaan käyttäjätunnuksella "admin" saadaan tietyt toiminnot käyttöön. Tämän vuoksi ei ole mahdollista luoda toista admin-tasoista käyttäjätunnusta ilman, että muokkaa myös tarvittavien toimintojen autorisaatiotarkistusta. Tämä on syytä muuttaa.
+* Käyttäjätilit taulusta on mahdollista poistaa myös kaikki admin tilit, jolloin uutta ei voi luoda sovelluksen kautta suoraan.
+* Eri käyttäjätileille ei ole erikseen määritelty rooleja. Käyttäjän autorisointi on kovakoodattu siten, että ainoastaan käyttäjätunnuksella "admin" saadaan tietyt toiminnot käyttöön. Tämän vuoksi ei ole mahdollista luoda toista admin-tasoista käyttäjätunnusta ilman, että muokkaa myös tarvittavien toimintojen autorisaatiotarkistusta. Tulisi lisätä roolit käyttäjille ja lisätä autorisointeja sen perusteella.
+* Kommenttien lisääminen koodiin
+* Automaattisten testien lisääminen projektiin
