@@ -64,12 +64,13 @@ Tietokanta sisältää myös Henkilot-taulun, joka ei kuitenkaan ole käytössä
 
 Kontrollerit sijaitsevat projektin Controllers-kansiossa. Projektiin on luotu erillinen kontrolleri kaikille muille tietokantatauluille paitsi Henkilot-taululle.
 
-**HomeController** 
+**HomeController**
+
 Toimii projektin oletuskontrollerina, joka käynnistyy sovelluksen käynnistyksen yhteydessä ja ohjaa sovelluksen etusivulle. HomeController on vastuussa Etusivun lisäksi yritys-, yhteystieto- ja karttasivunäkymän toiminnoista. Lisäksi HomeControllerissa on määritelty sisään- ja uloskirjautumisen tarkistukset.
 
 Autentikaatio / autorisointi on toteutettu metodissa Authorize
 
-`       [HttpPost]
+`[HttpPost]
         public ActionResult Authorize(Kayttajat LoginModel)
         {
             TilausDBEntities db = new TilausDBEntities();
@@ -105,6 +106,42 @@ Uloskirjautuminen on toteutettu logout() metodilla.
             return RedirectToAction("Index", "Home"); // Uloskirjautuminen ohjaa pääsivulle
         }
     }`
+
+**KayttajatController**
+
+KayttajatController on vastuussa käyttäjätilien hallintanäkymästä. KäyttäjätControllerin kutsuminen ohjaa KayttajatControllerin etusivulle, jossa on listattuna tietokannassa olevat käyttäjätilien tiedot sekä painikkeet uusien käyttäjätilien luomiseksi, olemassa olevien muokkaamiseksi ja poistamiseksi. KayttajatControllerin kaikkiin toimintoihin on lisätty kovakoodattu tarkistus, että kirjautunut käyttäjä on admin. Mikäli sovellukseen on kirjautunut jokin muu, kuin admin-tunnus, ohjaa Controller takaisin kirjautumissivulle, jotta käyttäjätilien hallintaan ei pääse käsiksi kirjoittamalla manuaalisesti osoittepalkkiin käyttäjätilien hallintasivun.
+
+Esimerkkikkoodi KayttajatControllerin käyttäjätilien muokkaustoimintometodista:
+
+`[HttpGet]`
+        `public ActionResult Edit(int? id)`
+        `{`
+            `if (Session["Kayttajatunnus"] == null || Session["Kayttajatunnus"].ToString() != "admin") return RedirectToAction("login", "home");`
+
+            `if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);`
+
+            `Kayttajat kayttajat = db.Kayttajat.Find(id);`
+
+            `if (kayttajat == null) return HttpNotFound();`
+
+            `return View(kayttajat);`
+        `}`
+
+        `[HttpPost]`
+        `[ValidateAntiForgeryToken]`
+        `public ActionResult Edit([Bind(Include = "KayttajaId, Kayttajatunnus, Salasana")] Kayttajat kayttajat)`
+        `{`
+            `if (Session["Kayttajatunnus"] == null || Session["Kayttajatunnus"].ToString() != "admin") return RedirectToAction("login", "home");`
+
+            `if (ModelState.IsValid)`
+            `{`
+                `db.Entry(kayttajat).State = EntityState.Modified;`
+                `db.SaveChanges();`
+                `return RedirectToAction("Index");`
+            `}`
+
+            `return View(kayttajat);`
+        `}`
 
 ### Mallit
 Asiakkaat, Henkilot, Kayttajat, Postitoimipaikat, Tilaukset, TilausDBModel ja diagrammi, Tilausrivit ja Tuotteet (Tärkeimmät sisällöt esim. required fields, error messages)
